@@ -1697,7 +1697,7 @@ body{font-size:18px;line-height:1.7}
               <strong>Esports Executive</strong>
             </div>
             <dl class="dossier__stats">
-              <div><dt>Organisations</dt><dd>20</dd></div>
+              <div><dt>Organisations</dt><dd>21</dd></div>
               <div><dt>Founded</dt><dd>8</dd></div>
               <div><dt>Largest community</dt><dd>9K<sup>+</sup></dd></div>
             </dl>
@@ -1858,7 +1858,7 @@ body{font-size:18px;line-height:1.7}
       </header>
 
       <div class="exp-stats reveal" aria-label="Experience overview">
-        <div class="exp-stat"><strong>20</strong><span>Organisations shown</span></div>
+        <div class="exp-stat"><strong>21</strong><span>Organisations shown</span></div>
         <div class="exp-stat"><strong>8</strong><span>Communities founded</span></div>
         <div class="exp-stat"><strong>4</strong><span>Role categories</span></div>
         <div class="exp-stat"><strong>9K<sup>+</sup></strong><span>Largest community</span></div>
@@ -1867,13 +1867,13 @@ body{font-size:18px;line-height:1.7}
       <div class="exp-toolbar reveal">
         <div class="filters" role="group" aria-label="Filter organisations by category">
           <span class="filters__pill" aria-hidden="true"></span>
-          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All<span class="count">20</span></button>
-          <button class="filter" type="button" data-filter="executive" aria-pressed="false">Executive<span class="count">4</span></button>
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All<span class="count">21</span></button>
+          <button class="filter" type="button" data-filter="executive" aria-pressed="false">Executive<span class="count">5</span></button>
           <button class="filter" type="button" data-filter="management" aria-pressed="false">Management<span class="count">4</span></button>
           <button class="filter" type="button" data-filter="founder" aria-pressed="false">Founder<span class="count">8</span></button>
           <button class="filter" type="button" data-filter="community" aria-pressed="false">Community<span class="count">4</span></button>
         </div>
-        <p class="exp-shown" aria-live="polite"><strong id="expCount">20</strong> of 20 shown</p>
+        <p class="exp-shown" aria-live="polite"><strong id="expCount">21</strong> of 21 shown</p>
       </div>
 
       <div class="org-grid" id="orgGrid">
@@ -1887,6 +1887,18 @@ body{font-size:18px;line-height:1.7}
           </p>
           <p class="org__desc">Operations leadership across a 1.3K+ community, overseeing coordination, structure and day-to-day execution.</p>
           <ul class="org__tags"><li>Operations</li><li>Leadership</li><li>Coordination</li></ul>
+        </article>
+
+        <article class="org reveal" data-cat="executive">
+          <div class="org__head"><span class="org__mark">SE</span><span class="org__cat">Executive</span></div>
+          <h3>Surge eSports</h3>
+          <p class="org__role">Executive</p>
+          <p class="org__meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.4-3.1 2.6-5 5.5-5s5.1 1.9 5.5 5"/><path d="M16 5.5a3 3 0 010 5.8M17.5 14.2c1.9.6 3.1 2.2 3.4 4.8"/></svg>
+            <span>1.1K+ members <i>approx.</i></span>
+          </p>
+          <p class="org__desc">Executive-level involvement in Surge eSports, contributing to strategic direction and organisational decision-making.</p>
+          <ul class="org__tags"><li>Leadership</li><li>Strategy</li><li>Decision-making</li></ul>
         </article>
 
         <article class="org reveal" data-cat="executive">
@@ -2124,7 +2136,7 @@ body{font-size:18px;line-height:1.7}
           <h3 id="more-title">AND MANY <span>MORE...</span></h3>
           <p>I have also contributed to countless additional esports organisations and communities throughout my journey. The organisations displayed here represent only a selection of my experience.</p>
         </div>
-        <div class="more__count" aria-hidden="true"><strong>20</strong><span>listed of<br>many more</span></div>
+        <div class="more__count" aria-hidden="true"><strong>21</strong><span>listed of<br>many more</span></div>
       </aside>
     </div>
   </section>
@@ -2174,7 +2186,7 @@ body{font-size:18px;line-height:1.7}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
             </span>
           </span>
-          <span class="creator-card__stat"><strong><span class="count" data-count="10">10</span>K</strong><span class="plus">+</span></span>
+          <span class="creator-card__stat"><strong><span class="count" data-count="10.5">10.5</span>K</strong><span class="plus">+</span></span>
           <span class="creator-card__label">Twitch followers</span>
           <span class="creator-card__foot">
             <span>Watch on Twitch</span>
@@ -2761,22 +2773,24 @@ body{font-size:18px;line-height:1.7}
           if(!entry.isIntersecting){ return; }
           var el = entry.target;
           observer.unobserve(el);
-          var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+          var raw = el.getAttribute("data-count");
+          var target = parseFloat(raw) || 0;
+          var decimals = (raw.split(".")[1] || "").length;
           var duration = 1400;
           var start = performance.now();
           el.textContent = "0";
           function step(now){
             var progress = Math.min((now - start) / duration, 1);
             var eased = 1 - Math.pow(1 - progress, 3);
-            el.textContent = String(Math.round(target * eased));
+            el.textContent = (target * eased).toFixed(decimals);
             if(progress < 1){
               window.requestAnimationFrame(step);
             } else {
-              el.textContent = String(target);
+              el.textContent = target.toFixed(decimals);
             }
           }
           window.requestAnimationFrame(step);
-          window.setTimeout(function(){ el.textContent = String(target); }, 1900);
+          window.setTimeout(function(){ finishCount(el); }, 1900);
         });
       }, {threshold:0.55});
       counters.forEach(function(el){ countIO.observe(el); });
