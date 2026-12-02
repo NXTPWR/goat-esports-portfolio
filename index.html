@@ -772,6 +772,47 @@ body.menu-open{overflow:hidden}
 .skill:last-child{grid-column:span 2}
 .dev-note{display:flex;align-items:flex-start;gap:10px;margin-top:22px;font-size:11.5px;line-height:1.7;color:var(--muted-2)}
 .dev-note svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--blue-bright)}
+.sites{margin-top:clamp(38px,5vw,60px)}
+.sites__head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:clamp(18px,2.6vw,26px)}
+.sites__eyebrow{font-family:var(--mono);font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
+.sites__title{font-family:var(--display);font-size:clamp(1.15rem,2vw,1.55rem);font-weight:500;letter-spacing:-.015em;color:#eef4ff;margin-top:7px}
+.sites__count{flex:none;font-family:var(--mono);font-size:6.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);text-align:right}
+.site-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,16px)}
+.site-card{
+  position:relative;display:flex;flex-direction:column;height:100%;padding:20px 18px 17px;
+  border:1px solid var(--line);border-radius:13px;overflow:hidden;
+  background:linear-gradient(168deg,rgba(16,26,48,.72),rgba(6,11,22,.86));
+  transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;
+}
+.site-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(125% 95% at 10% 0%,rgba(105,169,255,.1),transparent 62%);
+  opacity:.75;transition:opacity .35s;
+}
+.site-card:hover,.site-card:focus-visible{transform:translateY(-4px);border-color:rgba(125,170,255,.4);box-shadow:0 30px 64px -46px rgba(40,110,230,.9)}
+.site-card:hover::before,.site-card:focus-visible::before{opacity:1}
+.site-card__top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.site-card__mark{
+  display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(146,176,232,.22);border-radius:8px;
+  font-family:var(--display);font-size:11px;letter-spacing:.06em;color:#dbe8ff;background:rgba(24,38,68,.6);
+}
+.site-card__arrow{width:15px;height:15px;color:var(--muted-2);transition:color .3s,transform .3s var(--ease)}
+.site-card:hover .site-card__arrow,.site-card:focus-visible .site-card__arrow{color:var(--cyan);transform:translate(2px,-2px)}
+.site-card__name{position:relative;display:block;font-family:var(--display);font-size:clamp(1rem,1.55vw,1.15rem);font-weight:500;letter-spacing:-.01em;color:#f2f7ff}
+.site-card__kind{position:relative;display:block;margin-top:4px;font-family:var(--mono);font-size:6.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted-2)}
+.site-card__desc{position:relative;display:block;margin-top:12px;font-size:11.5px;line-height:1.72;color:var(--muted)}
+.site-card__url{
+  position:relative;display:block;margin-top:auto;padding-top:15px;
+  font-family:var(--mono);font-size:7px;letter-spacing:.03em;color:#8fb6ee;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.site-note{
+  display:flex;align-items:flex-start;gap:10px;margin-top:18px;padding:14px 16px;
+  border:1px solid var(--line);border-radius:10px;background:rgba(11,18,34,.45);
+  font-size:11.5px;line-height:1.72;color:var(--muted-2);
+}
+.site-note svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--blue-bright)}
+.site-note strong{color:var(--silver);font-weight:600}
 .workbench{
   position:relative;overflow:hidden;border:1px solid rgba(146,176,232,.24);border-radius:20px;
   background:linear-gradient(170deg,rgba(15,24,45,.92),rgba(5,10,21,.97));
@@ -1017,6 +1058,8 @@ html.is-paused .mini__orb{animation-play-state:paused!important}
   .exp-stat:nth-child(4){border-top:1px solid var(--line)}
 }
 @media (max-width:860px){
+  .site-grid{grid-template-columns:1fr}
+  .site-card{padding:20px}
   .principle{grid-column:span 6}
   .principle:nth-child(1),.principle:nth-child(2){grid-column:span 6}
   .principle:nth-child(5),.principle:nth-child(6){grid-column:span 12}
@@ -2320,6 +2363,56 @@ body{font-size:18px;line-height:1.7}
 };</pre>
           </div>
         </div>
+      </div>
+
+      <div class="sites reveal">
+        <div class="sites__head">
+          <div>
+            <p class="sites__eyebrow">Selected builds</p>
+            <p class="sites__title">Websites I've made</p>
+          </div>
+          <p class="sites__count">03 shown<br>30+ built</p>
+        </div>
+
+        <div class="site-grid">
+          <a class="site-card" href="https://aventareality.github.io/-/" target="_blank" rel="noopener noreferrer" aria-label="Visit the Aventa Reality website (opens in a new tab)">
+            <span class="site-card__top">
+              <span class="site-card__mark" aria-hidden="true">AR</span>
+              <svg class="site-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </span>
+            <span class="site-card__name">Aventa Reality</span>
+            <span class="site-card__kind">Organisation website</span>
+            <span class="site-card__desc">A complete organisation site built around Aventa Reality's identity, structure and community. It gives the brand a clear public face and members one place to understand what the organisation stands for.</span>
+            <span class="site-card__url">aventareality.github.io</span>
+          </a>
+
+          <a class="site-card" href="https://nxtpwr.github.io/SYL-esports-/" target="_blank" rel="noopener noreferrer" aria-label="Visit the SYL eSports website (opens in a new tab)">
+            <span class="site-card__top">
+              <span class="site-card__mark" aria-hidden="true">SY</span>
+              <svg class="site-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </span>
+            <span class="site-card__name">SYL eSports</span>
+            <span class="site-card__kind">Esports team website</span>
+            <span class="site-card__desc">A competitive esports site for SYL eSports, focused on brand presence and roster presentation. Strong hierarchy and a clean layout keep the team's identity front and centre across every screen.</span>
+            <span class="site-card__url">nxtpwr.github.io/SYL-esports-</span>
+          </a>
+
+          <a class="site-card" href="https://yuvanx.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit the YuvanX AI website (opens in a new tab)">
+            <span class="site-card__top">
+              <span class="site-card__mark" aria-hidden="true">YX</span>
+              <svg class="site-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </span>
+            <span class="site-card__name">YuvanX AI</span>
+            <span class="site-card__kind">AI product website</span>
+            <span class="site-card__desc">An AI-focused site for YuvanX with a modern product feel. It explains the idea simply, keeps the interface technical but approachable, and adapts cleanly from desktop to mobile.</span>
+            <span class="site-card__url">yuvanx.vercel.app</span>
+          </a>
+        </div>
+
+        <p class="site-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z"/><path d="M12 8v4M12 16h.01"/></svg>
+          <span>I've built <strong>30+ websites</strong> for clients, teams and communities over time. Not all of them are still public or available to show, so these three are a small selection of the wider work.</span>
+        </p>
       </div>
     </div>
   </section>
